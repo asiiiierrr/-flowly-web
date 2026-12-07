@@ -413,3 +413,54 @@ footer ul a{display:inline-block;padding:7px 0}
 /* botón de WhatsApp: solo icono también en ordenador, para no tapar contenido */
 .fab{width:56px;height:56px;padding:0;justify-content:center}
 .fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== v2 (dic 2026): web más sencilla, sin precios ===== */
+.btn{border-radius:999px}
+header .bar .btn{border-radius:999px}
+.hero{background:linear-gradient(180deg,var(--accent-soft) 0%,#fff 78%)}
+.terms.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:560px){.terms.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.terms.t3 div:nth-child(3){padding-left:12px;border-left:1px solid var(--rule)}.terms.t3 div:nth-child(n+3){border-top:0;margin-top:0}}
+.range .price.quote{font-size:14px;font-weight:600;color:var(--accent-ink);border:1.5px solid currentColor;border-radius:999px;padding:7px 14px;justify-self:end}
+.range a{grid-template-columns:40px minmax(0,1fr) minmax(0,1.3fr) auto 24px}
+@media (max-width:760px){.range a{grid-template-columns:28px minmax(0,1fr) auto}.range .price.quote{font-size:13px;padding:6px 11px}}
+.contact .shead.wide{grid-column:1/-1;margin-bottom:0}
+#cform,.next{border-radius:14px}
+.checks label{border-radius:999px}
+footer .bottom a{color:#d5dade}
+#legal .legal{max-width:var(--max);gap:14px}#legal .legal p{max-width:72ch;font-size:15px}#legal{padding-block:56px}
+
+/* ===== v2 · movimiento (criterios de Emil Kowalski: ease-out fuerte, solo transform/opacity, nada desde 0) ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  /* portada: entrada escalonada una sola vez al cargar */
+  .hero .in>div>*{animation:rise .7s var(--ease-out) both}
+  .hero .in>div>:nth-child(1){animation-delay:.05s}
+  .hero .in>div>:nth-child(2){animation-delay:.12s}
+  .hero .in>div>:nth-child(3){animation-delay:.19s}
+  .hero .in>div>:nth-child(4){animation-delay:.26s}
+  .hero .in>div>:nth-child(5){animation-delay:.33s}
+  .hero .fig{animation:settle .9s .2s var(--ease-out) both}
+  .hero h1 em{display:inline-block;animation:wipe .9s .35s var(--ease-in-out) both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes settle{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  /* al bajar: aparecer con un poco de desenfoque, más rápido que antes */
+  .rv{opacity:0;transform:translateY(16px);filter:blur(3px);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out),filter .55s var(--ease-out);transition-delay:var(--d,0s)}
+  .rv.on{opacity:1;transform:none;filter:none}
+  /* preguntas: la respuesta entra suave */
+  .faq details[open] p{animation:faqin .25s var(--ease-out)}
+  @keyframes faqin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+/* respuesta al tocar */
+.range a{transition:background-color .2s ease}
+.range .price.quote{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.range a:active .price.quote{transform:scale(.97)}
+.checks label{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .16s var(--ease-out)}
+.checks label:active{transform:scale(.97)}
+.f input,.f textarea{transition:border-color .15s ease,box-shadow .15s ease}
+.faq summary{transition:color .2s ease}
+@media (hover:hover) and (pointer:fine){
+  .range a:hover .price.quote{background:var(--accent);border-color:var(--accent);color:#fff}
+  .faq summary:hover{color:var(--accent-ink)}
+}
