@@ -464,3 +464,23 @@ footer .bottom a{color:#d5dade}
   .range a:hover .price.quote{background:var(--accent);border-color:var(--accent);color:#fff}
   .faq summary:hover{color:var(--accent-ink)}
 }
+
+/* ===== v2 · formulario ===== */
+.opt-tag{font-weight:400;color:var(--muted)}
+.checks input[type=radio]{accent-color:var(--accent)}
+.checks label:has(input[type=radio]:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+#cform fieldset{border:0;padding:0;margin:0}
+
+/* ===== v2 · logo: la onda se dibuja y el punto salta desde su final ===== */
+.logo svg{overflow:visible}
+.logo svg circle{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+  header .logo svg path{stroke-dasharray:80;stroke-dashoffset:80;animation:logodraw .9s .1s var(--ease-in-out) forwards}
+  header .logo svg circle{animation:logodot .55s .8s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes logodraw{to{stroke-dashoffset:0}}
+  @keyframes logodot{from{opacity:0;transform:translateY(20px) scale(.5)}to{opacity:1;transform:none}}
+  header .logo svg circle{transition:translate .25s var(--ease-out)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  header .logo:hover svg circle{translate:0 -3px}
+}

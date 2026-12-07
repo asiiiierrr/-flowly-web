@@ -163,6 +163,19 @@
         <label class="f" for="f-name">Tu nombre<input id="f-name" name="name" autocomplete="name" placeholder="Ej.: Laura"></label>
         <label class="f" for="f-biz">Nombre del negocio<input id="f-biz" name="biz" autocomplete="organization" placeholder="Ej.: Reformas García"></label>
       </div>
+      <div class="row2">
+        <label class="f" for="f-type">A qué os dedicáis
+          <select id="f-type" name="type"><option value="">Elige uno</option><option>Fontanería</option><option>Electricidad</option><option>Taller mecánico</option><option>Reformas</option><option>Mudanzas</option><option>Climatización o calderas</option><option>Clínica dental</option><option>Otro</option></select>
+        </label>
+        <label class="f" for="f-town">Municipio<input id="f-town" name="town" autocomplete="address-level2" placeholder="Ej.: Getafe"></label>
+      </div>
+      <fieldset><legend class="lg">¿Tenéis web ahora?</legend>
+        <div class="checks" id="f-web">
+          <label><input type="radio" name="web" value="No"> No</label>
+          <label><input type="radio" name="web" value="Solo redes sociales"> Solo redes</label>
+          <label><input type="radio" name="web" value="Sí, pero hay que mejorarla"> Sí, mejorable</label>
+        </div>
+      </fieldset>
       <fieldset><legend class="lg">¿Qué te interesa?</legend>
         <div class="checks" id="f-want">
           <label><input type="checkbox" value="Web"> Web</label>
@@ -171,7 +184,14 @@
           <label><input type="checkbox" value="Otra cosa"> Otra cosa</label>
         </div>
       </fieldset>
-      <label class="f" for="f-msg">Cuéntame un poco<textarea id="f-msg" name="msg" placeholder="Ej.: Somos fontaneros en Getafe y no tenemos web."></textarea></label>
+      <fieldset><legend class="lg">¿Cuándo te viene bien que hablemos?</legend>
+        <div class="checks" id="f-when">
+          <label><input type="radio" name="when" value="Por la mañana"> Mañana</label>
+          <label><input type="radio" name="when" value="Por la tarde"> Tarde</label>
+          <label><input type="radio" name="when" value="Mejor por WhatsApp"> Mejor por WhatsApp</label>
+        </div>
+      </fieldset>
+      <label class="f" for="f-msg">Algo más que deba saber <span class="opt-tag">(opcional)</span><textarea id="f-msg" name="msg" placeholder="Ej.: Nos llaman mucho para urgencias y no damos abasto."></textarea></label>
       <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3z"/></svg>Enviar por WhatsApp</button>
       <p class="form-msg" id="fmsg">Solo usaré tus datos para contestarte.</p>
     </form>
@@ -228,8 +248,15 @@
     const out=$("#fmsg"),name=$("#f-name").value.trim(),biz=$("#f-biz").value.trim();
     if(!name||!biz){out.textContent="Escribe tu nombre y el de tu negocio para que sepa quién eres.";out.classList.add("err");(name?$("#f-biz"):$("#f-name")).focus();return}
     out.classList.remove("err");
-    const want=$$("#f-want input:checked").map(c=>c.value);
-    const text=["Hola, Asier. Soy "+name+", de "+biz+". Quiero pedir presupuesto.",want.length?"Me interesa: "+want.join(", ")+".":"",$("#f-msg").value.trim()].filter(Boolean).join("\n");
+    /* mensaje ordenado: una línea por dato, en negrita de WhatsApp, y solo lo que han rellenado */
+    const val=s=>{const el=$(s);return el?el.value.trim():""};
+    const marcado=s=>{const el=$(s+" input:checked");return el?el.value:""};
+    const want=$$("#f-want input:checked").map(c=>c.value).join(", ");
+    const sector=[val("#f-type"),val("#f-town")].filter(Boolean).join(", ");
+    const datos=[["Negocio",biz+(sector?" ("+sector+")":"")],["Me interesa",want],["Web ahora",marcado("#f-web")],["Para hablar",marcado("#f-when")]]
+      .filter(([,v])=>v).map(([k,v])=>"*"+k+":* "+v);
+    const extra=val("#f-msg");
+    const text=["Hola, Asier. Soy "+name+" y quiero pedir presupuesto.","",...datos,...(extra?["",extra]:[])].join("\n");
     window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text),"_blank","noopener");
     out.textContent="Se ha abierto WhatsApp con tu mensaje. Si no se abre, escríbeme al número de al lado.";
   });
