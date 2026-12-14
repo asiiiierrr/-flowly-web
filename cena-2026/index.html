@@ -30,6 +30,10 @@ h1{font-size:clamp(40px,8vw,64px)}
 .who p{margin:0 0 8px;color:var(--mute);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
+.filt{margin:0 0 14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filt::-webkit-scrollbar{display:none}
+.filt button{flex:none;min-height:38px;padding:0 14px;font-size:14px}
+.filt b{font-weight:600;opacity:.6;margin-left:6px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .acts{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .alt{color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 4px}
@@ -86,6 +90,7 @@ main{padding:26px 0 40px}
 #delYes{border-color:#d0503f!important;color:#ffb4a8!important}
 [hidden]{display:none!important}
 #confirm{display:inline-flex;gap:8px;flex:none!important}
+#lbImg{will-change:transform}
 #lb .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:0 8px 16px;min-height:0}
 #lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
 #lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:26px;cursor:pointer}
@@ -128,6 +133,7 @@ Hacer foto
 <button class="ghost" id="selBtn" type="button">Elegir fotos</button>
 </div>
 </div>
+<div class="chips filt" id="filt" aria-label="Ver fotos de"></div>
 <div id="grid"></div>
 <div class="empty" id="empty">
 <svg viewBox="0 0 120 120" fill="none" stroke="#d9ae55" stroke-width="2" aria-hidden="true"><path d="M60 8l7 25 25-6-19 18 19 18-25-6-7 25-7-25-25 6 19-18-19-18 25 6z"/><circle cx="60" cy="45" r="4" fill="#d9ae55"/><path d="M30 92h60M38 104h44" stroke-linecap="round"/></svg>
@@ -203,11 +209,31 @@ const pub = p => DEMO ? DEMO.src(p) : SB + '/storage/v1/object/public/fotos/' + 
 
 if (window.QRCode) { try { new QRCode($('qr'), { text: PAGE_URL, width: 184, height: 184, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} }
 
-let photos = [], cur = -1, selecting = false;
+let all = [], photos = [], cur = -1, selecting = false, who = null;
 const chosen = new Set();
 const figs = new Map();
 
+// Filtro por persona, con cuántas fotos ha hecho cada una.
+function renderFilt() {
+  const n = {}; all.forEach(p => { n[p.autor] = (n[p.autor] || 0) + 1; });
+  if (who && !n[who]) who = null;
+  const list = [[null, all.length], ...Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))];
+  const box = $('filt'); box.textContent = '';
+  if (Object.keys(n).length < 2) { box.style.display = 'none'; return; }
+  box.style.display = '';
+  for (const [name, c] of list) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.setAttribute('aria-pressed', String(who === name));
+    b.append(name || 'Todas'); const k = document.createElement('b'); k.textContent = c; b.append(k);
+    b.onclick = () => { who = name; render(); };
+    box.append(b);
+  }
+}
+
 function render() {
+  renderFilt();
+  photos = who ? all.filter(p => p.autor === who) : all.slice();
+  $('saveAll').lastChild.textContent = who ? 'Guardar las de ' + who : 'Guardar todas';
   const g = $('grid'), seen = new Set();
   photos.forEach((p, i) => {
     seen.add(p.id);
@@ -230,20 +256,20 @@ function render() {
   for (const [id, f] of figs) if (!seen.has(id)) { f.remove(); figs.delete(id); }
   for (const id of [...chosen]) if (!seen.has(id)) chosen.delete(id);
   $('empty').style.display = photos.length ? 'none' : 'block';
-  $('tools').style.display = photos.length ? '' : 'none';
-  $('count').textContent = photos.length === 1 ? '1 foto' : photos.length + ' fotos';
+  $('tools').style.display = all.length ? '' : 'none';
+  $('count').textContent = all.length === 1 ? '1 foto' : all.length + ' fotos';
   if (cur >= 0) cur < photos.length ? showLb() : closeLb();
 }
 
 async function load() {
-  if (DEMO) { photos = DEMO.rows; render(); return; }
+  if (DEMO) { all = DEMO.rows; render(); return; }
   try {
     const r = await fetch(SB + '/rest/v1/fotos?select=id,path,autor,w,h,created_at&order=created_at.desc&limit=1000', { headers: H });
     if (!r.ok) throw new Error(r.status);
-    photos = await r.json();
+    all = await r.json();
     render();
   } catch (e) {
-    if (!photos.length) $('count').textContent = 'No se pueden cargar las fotos';
+    if (!all.length) $('count').textContent = 'No se pueden cargar las fotos';
   }
 }
 
@@ -258,9 +284,28 @@ function showLb() {
 function step(n) { if (!photos.length) return; cur = (cur + n + photos.length) % photos.length; showLb(); }
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('lbClose').onclick = closeLb;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('sheet').classList.contains('on')) { $('sheet').classList.remove('on'); return; } if (cur < 0) return; if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); });
-let tx = null;
-$('lb').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
-$('lb').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null; });
+// Deslizar para pasar de foto: la foto sigue al dedo y, si lo sueltas lejos, pasa a la siguiente.
+let tx = null, ty = 0, dx = 0, horiz = null;
+const img = $('lbImg');
+const setX = (x, anim) => { img.style.transition = anim ? 'transform .22s ease, opacity .22s ease' : 'none'; img.style.transform = x ? 'translateX(' + x + 'px)' : ''; };
+$('lb').addEventListener('touchstart', e => { if (e.touches.length > 1 || e.target.closest('.bar')) { tx = null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; dx = 0; horiz = null; }, { passive: true });
+$('lb').addEventListener('touchmove', e => {
+  if (tx === null) return;
+  const t = e.touches[0]; dx = t.clientX - tx;
+  if (horiz === null && (Math.abs(dx) > 8 || Math.abs(t.clientY - ty) > 8)) horiz = Math.abs(dx) > Math.abs(t.clientY - ty);
+  if (!horiz) return;
+  e.preventDefault(); setX(photos.length > 1 ? dx : dx / 4, false);
+}, { passive: false });
+$('lb').addEventListener('touchend', () => {
+  if (tx === null) return; tx = null;
+  if (!horiz) return;
+  const w = window.innerWidth;
+  if (Math.abs(dx) > Math.min(80, w * .2) && photos.length > 1) {
+    const dir = dx < 0 ? 1 : -1;
+    setX(-dir * w, true); img.style.opacity = '0';
+    setTimeout(() => { step(dir); setX(dir * w * .4, false); requestAnimationFrame(() => { img.style.opacity = '1'; setX(0, true); }); }, 200);
+  } else setX(0, true);
+});
 
 // Guardar fotos: se descargan y luego se abre el menú del móvil («Guardar imágenes»).
 function paintSel() {
@@ -362,7 +407,7 @@ $('delYes').onclick = async () => {
       ok = r.ok && (await r.json()) === true;
     } catch (e) {}
   }
-  if (ok) { delete mine[p.id]; saveMine(); photos.splice(photos.indexOf(p), 1); closeLb(); say('Foto borrada.'); render(); }
+  if (ok) { delete mine[p.id]; saveMine(); all.splice(all.indexOf(p), 1); closeLb(); say('Foto borrada.'); render(); }
   else { say('No se ha podido borrar la foto.', true); $('confirm').hidden = true; $('lbDel').hidden = false; }
 };
 $('shX').onclick = () => { $('sheet').classList.remove('on'); };
