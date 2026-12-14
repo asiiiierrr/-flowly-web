@@ -26,18 +26,49 @@ h1{font-size:clamp(40px,8vw,64px)}
 .btn:hover{background:#e7c06c}
 .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 .btn svg{width:22px;height:22px}
-#file{position:absolute;width:1px;height:1px;opacity:0}
-.form{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.form label{display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:14px}
-.form input{min-height:46px;width:220px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--ink);font-size:16px}
+.who{margin-top:22px}
+.who p{margin:0 0 8px;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.acts{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.alt{color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 4px}
+.alt:hover{color:var(--ink)}
+.file{position:absolute;width:1px;height:1px;opacity:0}
 #msg{margin:16px 0 0;min-height:1.5em;color:var(--gold)}
 #msg.err{color:#ff9a8a}
 main{padding:26px 0 40px}
-#grid{columns:4 240px;column-gap:12px}
-#grid figure{margin:0 0 12px;break-inside:avoid;position:relative;border-radius:10px;overflow:hidden;background:var(--bg2)}
-#grid button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-#grid img{display:block;width:100%;height:auto}
-#grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;pointer-events:none}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,220px),1fr));gap:14px 10px;align-items:start}
+#grid figure{margin:0;position:relative}
+#grid .ph{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;display:block;width:100%;padding:0;border:0;background:var(--bg2);border-radius:10px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/5}
+#grid img{-webkit-user-drag:none;pointer-events:none;display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s,opacity .2s}
+#grid .ph:hover img{transform:scale(1.03)}
+#grid figcaption{margin-top:6px;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#grid .tick{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);display:none;place-items:center;color:transparent;font-weight:700;font-size:16px;pointer-events:none}
+.sel #grid .tick{display:grid}
+.sel #grid .ph{cursor:pointer}
+#grid figure.on .tick{background:var(--gold);border-color:var(--gold);color:#1b1407}
+#grid figure.on img{opacity:.75}
+.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.tools h2{font-size:30px}
+.tb{display:flex;flex-wrap:wrap;gap:8px}
+.ghost{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ghost:hover{border-color:var(--gold)}
+.ghost svg{width:18px;height:18px}
+#selbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#0b1f15;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;transform:translateY(110%);transition:transform .25s ease}
+.sel #selbar{transform:none}
+#selbar span{flex:1;color:var(--mute);font-size:15px}
+#selbar .btn{min-height:46px;padding:0 20px;font-size:16px}
+.sel main{padding-bottom:110px}
+#sheet{position:fixed;inset:0;z-index:10;background:rgba(5,14,9,.7);display:none;align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+#sheet .card{width:min(520px,100%);background:#123222;border-radius:20px 20px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));text-align:center}
+#sheet h2{font-size:30px;margin-bottom:6px}
+#sheet p{color:var(--mute);margin:0 0 18px}
+#sheet .bar2{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 0 18px}
+#sheet .bar2 i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+#sheet .row{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+#sheet .btn{justify-content:center}
 .empty{text-align:center;padding:60px 16px;color:var(--mute);display:none}
 .empty svg{width:120px;height:120px;margin-bottom:12px}
 .empty h2{font-size:34px;color:var(--ink);margin-bottom:6px}
@@ -52,6 +83,9 @@ main{padding:26px 0 40px}
 #lb .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;color:var(--mute);font-size:15px}
 #lb .bar span{flex:1}
 #lb .bar a,#lb .bar button{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;cursor:pointer}
+#delYes{border-color:#d0503f!important;color:#ffb4a8!important}
+[hidden]{display:none!important}
+#confirm{display:inline-flex;gap:8px;flex:none!important}
 #lb .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:0 8px 16px;min-height:0}
 #lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
 #lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:26px;cursor:pointer}
@@ -68,37 +102,64 @@ main{padding:26px 0 40px}
 <h1>Las fotos de la noche</h1>
 <p class="sub"><span id="count">Cargando fotos…</span> · todas en un mismo sitio</p>
 </div>
-<div>
-<label class="btn" for="file" id="upBtn">
+<div class="acts" id="acts">
+<label class="btn" for="cam">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-Subir fotos
+Hacer foto
 </label>
-<input type="file" id="file" accept="image/*" multiple>
+<input type="file" id="cam" class="file" accept="image/*" capture="environment">
+<label class="alt" for="gal">o subir fotos de la galería</label>
+<input type="file" id="gal" class="file" accept="image/*" multiple>
 </div>
 </div>
-<div class="form">
-<label>Tu nombre<input id="name" maxlength="30" autocomplete="given-name" placeholder="Para saber de quién es"></label>
-<label>Clave del álbum<input id="key" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="La del grupo"></label>
+<div class="who">
+<p>¿Quién eres? Así sabremos quién hizo cada foto.</p>
+<div class="chips" id="chips"></div>
 </div>
 <p id="msg" role="status"></p>
 </div>
 </header>
 
 <main class="wrap">
+<div class="tools" id="tools">
+<h2>Álbum</h2>
+<div class="tb">
+<button class="ghost" id="saveAll" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Guardar todas</button>
+<button class="ghost" id="selBtn" type="button">Elegir fotos</button>
+</div>
+</div>
 <div id="grid"></div>
 <div class="empty" id="empty">
 <svg viewBox="0 0 120 120" fill="none" stroke="#d9ae55" stroke-width="2" aria-hidden="true"><path d="M60 8l7 25 25-6-19 18 19 18-25-6-7 25-7-25-25 6 19-18-19-18 25 6z"/><circle cx="60" cy="45" r="4" fill="#d9ae55"/><path d="M30 92h60M38 104h44" stroke-linecap="round"/></svg>
 <h2>Todavía no hay fotos</h2>
-<p>Escribe tu nombre y la clave arriba y sube la primera.</p>
+<p>Toca tu nombre arriba y haz la primera.</p>
 </div>
 </main>
+
+<div id="selbar">
+<button class="ghost" id="selCancel" type="button">Cancelar</button>
+<span id="selCount">Toca o desliza sobre las fotos</span>
+<button class="btn" id="selSave" type="button">Guardar</button>
+</div>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+<div class="card">
+<h2 id="shT">Preparando fotos…</h2>
+<p id="shP"></p>
+<div class="bar2"><i id="shBar"></i></div>
+<div class="row">
+<button class="btn" id="shGo" type="button" hidden>Guardar en el móvil</button>
+<button class="ghost" id="shX" type="button" style="justify-content:center">Cerrar</button>
+</div>
+</div>
+</div>
 
 <section class="qr">
 <div class="wrap">
 <div id="qr"></div>
 <div>
 <h2>Escanea y sube las tuyas</h2>
-<p>Apunta con la cámara del móvil a este código para abrir el álbum. Escribe tu nombre y la clave del grupo, toca «Subir fotos» y elige las fotos de la cena.</p>
+<p>Apunta con la cámara del móvil a este código para abrir el álbum. Toca tu nombre y dale a «Hacer foto», o sube las que ya tengas en la galería.</p>
 </div>
 </div>
 </section>
@@ -106,7 +167,9 @@ Subir fotos
 <div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
 <div class="bar">
 <span id="lbCap"></span>
-<a id="lbOpen" href="#" target="_blank" rel="noopener">Abrir original</a>
+<button id="lbSave" type="button">Guardar</button>
+<button id="lbDel" type="button" hidden>Borrar</button>
+<span id="confirm" hidden><button id="delYes" type="button">Sí, borrar</button><button id="delNo" type="button">No</button></span>
 <button id="lbClose" type="button" aria-label="Cerrar">✕</button>
 </div>
 <div class="stage">
@@ -127,17 +190,21 @@ const H = { apikey: KEY };
 const $ = id => document.getElementById(id);
 const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 
-$('name').value = ls.get('cena-nombre');
-$('key').value = ls.get('cena-clave');
-$('name').addEventListener('input', () => ls.set('cena-nombre', $('name').value.trim()));
-$('key').addEventListener('input', () => ls.set('cena-clave', $('key').value.trim()));
+const NAMES = ['Asier','Carlos','Diego','Enaitz','Lucas','Lucía','Martina Jaro','Martina Villanueva','Oliver','Sergio','Yago'];
+let me = ls.get('cena-nombre'); if (!NAMES.includes(me)) me = '';
+$('chips').innerHTML = NAMES.map(n => '<button type="button" aria-pressed="false">' + n + '</button>').join('');
+const paint = () => { for (const b of $('chips').children) b.setAttribute('aria-pressed', b.textContent === me ? 'true' : 'false'); };
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; me = b.textContent; ls.set('cena-nombre', me); paint(); say('Hola, ' + me + '. Ya puedes hacer fotos.'); });
+paint();
+const DEMO = window.CENA_DEMO || null;
 
 function say(t, err) { $('msg').textContent = t; $('msg').className = err ? 'err' : ''; }
-const pub = p => SB + '/storage/v1/object/public/fotos/' + p.split('/').map(encodeURIComponent).join('/');
+const pub = p => DEMO ? DEMO.src(p) : SB + '/storage/v1/object/public/fotos/' + p.split('/').map(encodeURIComponent).join('/');
 
 if (window.QRCode) { try { new QRCode($('qr'), { text: PAGE_URL, width: 184, height: 184, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} }
 
-let photos = [], cur = -1;
+let photos = [], cur = -1, selecting = false;
+const chosen = new Set();
 const figs = new Map();
 
 function render() {
@@ -147,24 +214,29 @@ function render() {
     let f = figs.get(p.id);
     if (!f) {
       f = document.createElement('figure');
-      const b = document.createElement('button'); b.type = 'button';
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ph';
       const img = document.createElement('img'); img.loading = 'lazy'; img.decoding = 'async';
       img.src = pub(p.path); img.alt = 'Foto de ' + p.autor;
       if (p.w && p.h) { img.width = p.w; img.height = p.h; }
-      const c = document.createElement('figcaption'); c.textContent = 'De ' + p.autor;
-      b.append(img); f.append(b, c);
-      b.addEventListener('click', () => openLb(photos.findIndex(x => x.id === p.id)));
+      const c = document.createElement('figcaption'); c.textContent = p.autor;
+      const t = document.createElement('span'); t.className = 'tick'; t.textContent = '✓';
+      b.append(img); f.append(b, t, c);
+      f.dataset.id = p.id;
+      b.addEventListener('click', () => { if (noClick) return; if (selecting) toggle(p.id); else openLb(photos.findIndex(x => x.id === p.id)); });
       figs.set(p.id, f);
     }
     if (g.children[i] !== f) g.insertBefore(f, g.children[i] || null);
   });
   for (const [id, f] of figs) if (!seen.has(id)) { f.remove(); figs.delete(id); }
+  for (const id of [...chosen]) if (!seen.has(id)) chosen.delete(id);
   $('empty').style.display = photos.length ? 'none' : 'block';
+  $('tools').style.display = photos.length ? '' : 'none';
   $('count').textContent = photos.length === 1 ? '1 foto' : photos.length + ' fotos';
   if (cur >= 0) cur < photos.length ? showLb() : closeLb();
 }
 
 async function load() {
+  if (DEMO) { photos = DEMO.rows; render(); return; }
   try {
     const r = await fetch(SB + '/rest/v1/fotos?select=id,path,autor,w,h,created_at&order=created_at.desc&limit=1000', { headers: H });
     if (!r.ok) throw new Error(r.status);
@@ -181,14 +253,157 @@ function showLb() {
   const p = photos[cur]; if (!p) return closeLb();
   $('lbImg').src = pub(p.path); $('lbImg').alt = 'Foto de ' + p.autor;
   $('lbCap').textContent = 'De ' + p.autor + '  ·  ' + (cur + 1) + ' de ' + photos.length;
-  $('lbOpen').href = pub(p.path);
+  $('lbDel').hidden = !mine[p.id]; $('confirm').hidden = true;
 }
 function step(n) { if (!photos.length) return; cur = (cur + n + photos.length) % photos.length; showLb(); }
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('lbClose').onclick = closeLb;
-document.addEventListener('keydown', e => { if (cur < 0) return; if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('sheet').classList.contains('on')) { $('sheet').classList.remove('on'); return; } if (cur < 0) return; if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); });
 let tx = null;
 $('lb').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 $('lb').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null; });
+
+// Guardar fotos: se descargan y luego se abre el menú del móvil («Guardar imágenes»).
+function paintSel() {
+  for (const [id, f] of figs) f.classList.toggle('on', chosen.has(id));
+  const n = chosen.size;
+  $('selCount').textContent = n ? n + (n === 1 ? ' foto elegida' : ' fotos elegidas') : 'Toca o desliza sobre las fotos';
+  $('selSave').disabled = !n; $('selSave').style.opacity = n ? '' : .5;
+}
+function toggle(id) { chosen.has(id) ? chosen.delete(id) : chosen.add(id); paintSel(); }
+
+// Como en la galería del iPhone: deja el dedo pulsado sobre una foto para empezar a elegir,
+// y desliza (de lado y luego hacia abajo) para ir marcando varias seguidas.
+let noClick = false, drag = null, scrollV = 0, raf = 0;
+const figAt = (x, y) => { const el = document.elementFromPoint(x, y); const f = el && el.closest('#grid figure'); return f || null; };
+const idxOf = f => photos.findIndex(p => p.id === f.dataset.id);
+function blockClick() { noClick = true; setTimeout(() => { noClick = false; }, 450); }
+function applyRange(f) {
+  if (!f) return;
+  const a = drag.from, b = idxOf(f); if (b < 0) return;
+  chosen.clear(); for (const id of drag.base) chosen.add(id);
+  for (let i = Math.min(a, b); i <= Math.max(a, b); i++) { const id = photos[i].id; drag.add ? chosen.add(id) : chosen.delete(id); }
+  paintSel();
+}
+function autoScroll() {
+  if (!drag || !drag.active || !scrollV) { raf = 0; return; }
+  window.scrollBy(0, scrollV); applyRange(figAt(drag.x, drag.y));
+  raf = requestAnimationFrame(autoScroll);
+}
+function startDrag(f, x, y) { const i = idxOf(f); drag = { f, from: i, x, y, sx: x, sy: y, active: false, base: new Set(chosen), add: true, timer: 0 }; }
+function activate() {
+  drag.active = true; drag.base = new Set(chosen);
+  drag.add = !chosen.has(photos[drag.from].id);
+  applyRange(drag.f);
+}
+function moveDrag(x, y, e) {
+  if (!drag) return;
+  drag.x = x; drag.y = y;
+  const dx = x - drag.sx, dy = y - drag.sy;
+  if (!drag.active) {
+    if (selecting && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) activate();
+    else if (Math.hypot(dx, dy) > 10) { clearTimeout(drag.timer); drag = null; return; }
+    else return;
+  }
+  if (e && e.cancelable) e.preventDefault();
+  applyRange(figAt(x, y));
+  const edge = 90;
+  scrollV = y > innerHeight - edge - 70 ? 14 : y < edge ? -14 : 0;
+  if (scrollV && !raf) raf = requestAnimationFrame(autoScroll);
+}
+function endDrag() {
+  if (!drag) return;
+  clearTimeout(drag.timer);
+  if (drag.active || drag.long) blockClick();
+  drag = null; scrollV = 0;
+}
+const grid = $('grid');
+grid.addEventListener('touchstart', e => {
+  const t = e.touches[0], f = figAt(t.clientX, t.clientY); if (!f || e.touches.length > 1) return;
+  startDrag(f, t.clientX, t.clientY);
+  drag.timer = setTimeout(() => {
+    if (!drag) return;
+    drag.long = true;
+    if (!selecting) setSel(true);
+    activate();
+    if (navigator.vibrate) navigator.vibrate(12);
+  }, 420);
+}, { passive: true });
+grid.addEventListener('touchmove', e => { const t = e.touches[0]; moveDrag(t.clientX, t.clientY, e); }, { passive: false });
+grid.addEventListener('touchend', endDrag); grid.addEventListener('touchcancel', endDrag);
+grid.addEventListener('contextmenu', e => { if (e.target.closest('#grid figure')) e.preventDefault(); });
+// Con ratón: en modo elegir, pulsa y arrastra.
+grid.addEventListener('mousedown', e => { if (!selecting || e.button) return; const f = figAt(e.clientX, e.clientY); if (!f) return; startDrag(f, e.clientX, e.clientY); e.preventDefault(); });
+addEventListener('mousemove', e => { if (drag && !('ontouchstart' in window)) { if (!drag.active && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) activate(); if (drag && drag.active) moveDrag(e.clientX, e.clientY); } });
+addEventListener('mouseup', endDrag);
+
+function setSel(on) {
+  selecting = on; document.body.classList.toggle('sel', on);
+  if (!on) { chosen.clear(); for (const f of figs.values()) f.classList.remove('on'); }
+  paintSel();
+}
+$('selBtn').onclick = () => setSel(true);
+$('selCancel').onclick = () => setSel(false);
+$('saveAll').onclick = () => saveList(photos.slice());
+$('selSave').onclick = () => saveList(photos.filter(p => chosen.has(p.id)));
+$('lbSave').onclick = () => { const p = photos[cur]; if (p) saveList([p]); };
+
+// Borrar: solo las fotos que has subido tú desde este móvil (se guarda un código secreto por foto).
+let mine = {}; try { mine = JSON.parse(ls.get('cena-mias') || '{}') || {}; } catch (e) {}
+const saveMine = () => ls.set('cena-mias', JSON.stringify(mine));
+$('lbDel').onclick = () => { $('lbDel').hidden = true; $('confirm').hidden = false; };
+$('delNo').onclick = () => { $('confirm').hidden = true; $('lbDel').hidden = false; };
+$('delYes').onclick = async () => {
+  const p = photos[cur]; if (!p) return;
+  let ok = false;
+  if (DEMO) { ok = true; }
+  else {
+    try {
+      const r = await fetch(SB + '/rest/v1/rpc/borrar_foto', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: p.id, p_token: mine[p.id] }) });
+      ok = r.ok && (await r.json()) === true;
+    } catch (e) {}
+  }
+  if (ok) { delete mine[p.id]; saveMine(); photos.splice(photos.indexOf(p), 1); closeLb(); say('Foto borrada.'); render(); }
+  else { say('No se ha podido borrar la foto.', true); $('confirm').hidden = true; $('lbDel').hidden = false; }
+};
+$('shX').onclick = () => { $('sheet').classList.remove('on'); };
+let ready = [];
+const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
+async function saveList(list) {
+  if (!list.length) return;
+  ready = [];
+  $('shT').textContent = 'Preparando ' + (list.length === 1 ? 'la foto' : list.length + ' fotos') + '…';
+  $('shP').textContent = ''; $('shBar').style.width = '0'; $('shGo').hidden = true;
+  $('sheet').classList.add('on');
+  let n = 0;
+  for (const p of list) {
+    try {
+      const r = await fetch(pub(p.path)); const b = await r.blob();
+      const ext = (b.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg');
+      ready.push(new File([b], 'cena-' + slug(p.autor) + '-' + (++n) + '.' + ext, { type: b.type || 'image/jpeg' }));
+    } catch (e) {}
+    $('shBar').style.width = Math.round(100 * (ready.length) / list.length) + '%';
+    $('shP').textContent = ready.length + ' de ' + list.length;
+  }
+  if (!ready.length) { $('shT').textContent = 'No se han podido preparar'; $('shP').textContent = 'Prueba otra vez en un momento.'; return; }
+  $('shT').textContent = ready.length === 1 ? '¡Foto lista!' : '¡' + ready.length + ' fotos listas!';
+  $('shP').textContent = canShare() ? 'Toca el botón y elige «Guardar imágenes».' : 'Toca el botón para descargarlas.';
+  $('shGo').textContent = canShare() ? 'Guardar en el móvil' : 'Descargar';
+  $('shGo').hidden = false; $('shGo').focus();
+}
+const canShare = () => { try { return !!(navigator.canShare && navigator.canShare({ files: ready })); } catch (e) { return false; } };
+$('shGo').onclick = async () => {
+  if (canShare()) {
+    try { await navigator.share({ files: ready }); done(); } catch (e) { if (e && e.name !== 'AbortError') download(); }
+  } else download();
+};
+function download() {
+  ready.forEach((f, i) => setTimeout(() => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, i * 350));
+  done();
+}
+function done() { $('sheet').classList.remove('on'); if (selecting) setSel(false); say('¡Fotos guardadas!'); }
 
 // Reduce la foto antes de subirla (máx. 2000 px, JPG): más rápido y cabe en el límite de 5 MB.
 async function shrink(file) {
@@ -206,35 +421,37 @@ async function shrink(file) {
 }
 const rid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2));
 
-$('file').addEventListener('change', async e => {
+async function onFiles(e) {
   const files = [...e.target.files]; e.target.value = '';
   if (!files.length) return;
-  const autor = $('name').value.trim(), clave = $('key').value.trim();
-  if (!autor) { say('Primero escribe tu nombre arriba.', true); $('name').focus(); return; }
-  if (!clave) { say('Escribe la clave del álbum (pídela en el grupo).', true); $('key').focus(); return; }
-  $('upBtn').setAttribute('aria-disabled', 'true');
-  let ok = 0, bad = 0, wrongKey = false;
+  const autor = me;
+  if (!autor) { say('Primero toca tu nombre arriba.', true); $('chips').scrollIntoView({ block: 'center' }); return; }
+  $('acts').style.opacity = .5; $('acts').style.pointerEvents = 'none';
+  let ok = 0, bad = 0;
   for (let i = 0; i < files.length; i++) {
     say('Subiendo ' + (i + 1) + ' de ' + files.length + '…');
     const s = await shrink(files[i]);
     if (!s) { bad++; continue; }
+    if (DEMO) { mine[DEMO.add(s, autor)] = 'demo'; saveMine(); ok++; continue; }
+    const token = rid() + rid();
     const path = new Date().toISOString().slice(0, 10) + '/' + rid() + '.' + s.ext;
     try {
       const up = await fetch(SB + '/storage/v1/object/fotos/' + path, { method: 'POST', headers: { ...H, 'Content-Type': s.type, 'x-upsert': 'false' }, body: s.blob });
       if (!up.ok) throw new Error('subida ' + up.status);
-      const row = await fetch(SB + '/rest/v1/fotos', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ path, autor, w: s.w || null, h: s.h || null, clave }) });
-      if (row.status === 401 || row.status === 403) { wrongKey = true; bad++; break; }
+      const row = await fetch(SB + '/rest/v1/fotos?select=id', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify({ path, autor, w: s.w || null, h: s.h || null, token }) });
       if (!row.ok) throw new Error('fila ' + row.status);
+      try { const j = await row.json(); if (j && j[0] && j[0].id != null) { mine[j[0].id] = token; saveMine(); } } catch (e) {}
       ok++;
     } catch (err) { bad++; }
   }
-  $('upBtn').setAttribute('aria-disabled', 'false');
-  if (wrongKey) say('La clave no es correcta. Pídela en el grupo.', true);
-  else if (bad && ok) say(ok + ' subidas, ' + bad + ' no se han podido subir.', true);
+  $('acts').style.opacity = ''; $('acts').style.pointerEvents = '';
+  if (bad && ok) say(ok + ' subidas, ' + bad + ' no se han podido subir.', true);
   else if (bad) say('No se han podido subir las fotos. Prueba con otras o en formato JPG.', true);
   else say(ok === 1 ? '¡Foto subida!' : '¡' + ok + ' fotos subidas!');
   load();
-});
+}
+$('cam').addEventListener('change', onFiles);
+$('gal').addEventListener('change', onFiles);
 
 load();
 setInterval(() => { if (!document.hidden) load(); }, 15000);
