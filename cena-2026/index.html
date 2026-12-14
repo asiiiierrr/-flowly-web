@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Las fotos de la noche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f2a1d;--bg2:#163826;--ink:#f6efe1;--mute:#c9c1ad;--gold:#d9ae55;--line:rgba(217,174,85,.35)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button,label.btn,input{font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{padding:34px 0 22px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 85% -20%,#24513a 0,transparent 55%)}
+.top{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.kicker{color:var(--gold);font-style:italic;font-family:"Cormorant Garamond",serif;font-size:22px;margin:0 0 4px}
+h1{font-size:clamp(40px,8vw,64px)}
+.sub{color:var(--mute);margin:8px 0 0}
+#count{color:var(--gold);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--gold);color:#1b1407;font-weight:600;font-size:17px;cursor:pointer}
+.btn:hover{background:#e7c06c}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.btn svg{width:22px;height:22px}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+.form{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.form label{display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:14px}
+.form input{min-height:46px;width:220px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.18);color:var(--ink);font-size:16px}
+#msg{margin:16px 0 0;min-height:1.5em;color:var(--gold)}
+#msg.err{color:#ff9a8a}
+main{padding:26px 0 40px}
+#grid{columns:4 240px;column-gap:12px}
+#grid figure{margin:0 0 12px;break-inside:avoid;position:relative;border-radius:10px;overflow:hidden;background:var(--bg2)}
+#grid button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+#grid img{display:block;width:100%;height:auto}
+#grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;pointer-events:none}
+.empty{text-align:center;padding:60px 16px;color:var(--mute);display:none}
+.empty svg{width:120px;height:120px;margin-bottom:12px}
+.empty h2{font-size:34px;color:var(--ink);margin-bottom:6px}
+.qr{border-top:1px solid var(--line);padding:34px 0 48px}
+.qr .wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+#qr{background:#fff;padding:14px;border-radius:12px;width:212px;height:212px;display:grid;place-items:center}
+#qr img,#qr canvas{width:184px;height:184px}
+.qr h2{font-size:36px;margin-bottom:8px}
+.qr p{margin:0;color:var(--mute);max-width:52ch}
+#lb{position:fixed;inset:0;background:rgba(5,14,9,.94);display:none;z-index:9;flex-direction:column}
+#lb.on{display:flex}
+#lb .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;color:var(--mute);font-size:15px}
+#lb .bar span{flex:1}
+#lb .bar a,#lb .bar button{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;cursor:pointer}
+#lb .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:0 8px 16px;min-height:0}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:26px;cursor:pointer}
+#prev{left:10px}#next{right:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top">
+<div>
+<p class="kicker">Cena de Navidad · 23 de diciembre de 2026</p>
+<h1>Las fotos de la noche</h1>
+<p class="sub"><span id="count">Cargando fotos…</span> · todas en un mismo sitio</p>
+</div>
+<div>
+<label class="btn" for="file" id="upBtn">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+Subir fotos
+</label>
+<input type="file" id="file" accept="image/*" multiple>
+</div>
+</div>
+<div class="form">
+<label>Tu nombre<input id="name" maxlength="30" autocomplete="given-name" placeholder="Para saber de quién es"></label>
+<label>Clave del álbum<input id="key" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="La del grupo"></label>
+</div>
+<p id="msg" role="status"></p>
+</div>
+</header>
+
+<main class="wrap">
+<div id="grid"></div>
+<div class="empty" id="empty">
+<svg viewBox="0 0 120 120" fill="none" stroke="#d9ae55" stroke-width="2" aria-hidden="true"><path d="M60 8l7 25 25-6-19 18 19 18-25-6-7 25-7-25-25 6 19-18-19-18 25 6z"/><circle cx="60" cy="45" r="4" fill="#d9ae55"/><path d="M30 92h60M38 104h44" stroke-linecap="round"/></svg>
+<h2>Todavía no hay fotos</h2>
+<p>Escribe tu nombre y la clave arriba y sube la primera.</p>
+</div>
+</main>
+
+<section class="qr">
+<div class="wrap">
+<div id="qr"></div>
+<div>
+<h2>Escanea y sube las tuyas</h2>
+<p>Apunta con la cámara del móvil a este código para abrir el álbum. Escribe tu nombre y la clave del grupo, toca «Subir fotos» y elige las fotos de la cena.</p>
+</div>
+</div>
+</section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+<div class="bar">
+<span id="lbCap"></span>
+<a id="lbOpen" href="#" target="_blank" rel="noopener">Abrir original</a>
+<button id="lbClose" type="button" aria-label="Cerrar">✕</button>
+</div>
+<div class="stage">
+<img id="lbImg" alt="">
+<button class="nav" id="prev" type="button" aria-label="Foto anterior">‹</button>
+<button class="nav" id="next" type="button" aria-label="Foto siguiente">›</button>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(() => {
+// Supabase: URL del proyecto y clave pública (hecha para ir en una web).
+const SB = 'https://hjwbykgnehmpcnjctrtz.supabase.co';
+const KEY = 'sb_publishable_P-Sb2ZqxRzbCb-bUUz-5JQ_huKUS0m0';
+const PAGE_URL = 'https://flowlydesign.es/cena-2026/';
+const H = { apikey: KEY };
+const $ = id => document.getElementById(id);
+const ls = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+$('name').value = ls.get('cena-nombre');
+$('key').value = ls.get('cena-clave');
+$('name').addEventListener('input', () => ls.set('cena-nombre', $('name').value.trim()));
+$('key').addEventListener('input', () => ls.set('cena-clave', $('key').value.trim()));
+
+function say(t, err) { $('msg').textContent = t; $('msg').className = err ? 'err' : ''; }
+const pub = p => SB + '/storage/v1/object/public/fotos/' + p.split('/').map(encodeURIComponent).join('/');
+
+if (window.QRCode) { try { new QRCode($('qr'), { text: PAGE_URL, width: 184, height: 184, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} }
+
+let photos = [], cur = -1;
+const figs = new Map();
+
+function render() {
+  const g = $('grid'), seen = new Set();
+  photos.forEach((p, i) => {
+    seen.add(p.id);
+    let f = figs.get(p.id);
+    if (!f) {
+      f = document.createElement('figure');
+      const b = document.createElement('button'); b.type = 'button';
+      const img = document.createElement('img'); img.loading = 'lazy'; img.decoding = 'async';
+      img.src = pub(p.path); img.alt = 'Foto de ' + p.autor;
+      if (p.w && p.h) { img.width = p.w; img.height = p.h; }
+      const c = document.createElement('figcaption'); c.textContent = 'De ' + p.autor;
+      b.append(img); f.append(b, c);
+      b.addEventListener('click', () => openLb(photos.findIndex(x => x.id === p.id)));
+      figs.set(p.id, f);
+    }
+    if (g.children[i] !== f) g.insertBefore(f, g.children[i] || null);
+  });
+  for (const [id, f] of figs) if (!seen.has(id)) { f.remove(); figs.delete(id); }
+  $('empty').style.display = photos.length ? 'none' : 'block';
+  $('count').textContent = photos.length === 1 ? '1 foto' : photos.length + ' fotos';
+  if (cur >= 0) cur < photos.length ? showLb() : closeLb();
+}
+
+async function load() {
+  try {
+    const r = await fetch(SB + '/rest/v1/fotos?select=id,path,autor,w,h,created_at&order=created_at.desc&limit=1000', { headers: H });
+    if (!r.ok) throw new Error(r.status);
+    photos = await r.json();
+    render();
+  } catch (e) {
+    if (!photos.length) $('count').textContent = 'No se pueden cargar las fotos';
+  }
+}
+
+function openLb(i) { if (i < 0) return; cur = i; $('lb').classList.add('on'); showLb(); $('lbClose').focus(); }
+function closeLb() { cur = -1; $('lb').classList.remove('on'); }
+function showLb() {
+  const p = photos[cur]; if (!p) return closeLb();
+  $('lbImg').src = pub(p.path); $('lbImg').alt = 'Foto de ' + p.autor;
+  $('lbCap').textContent = 'De ' + p.autor + '  ·  ' + (cur + 1) + ' de ' + photos.length;
+  $('lbOpen').href = pub(p.path);
+}
+function step(n) { if (!photos.length) return; cur = (cur + n + photos.length) % photos.length; showLb(); }
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('lbClose').onclick = closeLb;
+document.addEventListener('keydown', e => { if (cur < 0) return; if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); });
+let tx = null;
+$('lb').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+$('lb').addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null; });
+
+// Reduce la foto antes de subirla (máx. 2000 px, JPG): más rápido y cabe en el límite de 5 MB.
+async function shrink(file) {
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+    const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    if (blob) return { blob, w, h, type: 'image/jpeg', ext: 'jpg' };
+  } catch (e) {}
+  const m = /^image\/(jpeg|png|webp)$/.exec(file.type);
+  return m ? { blob: file, w: 0, h: 0, type: file.type, ext: m[1] === 'jpeg' ? 'jpg' : m[1] } : null;
+}
+const rid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2));
+
+$('file').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  if (!files.length) return;
+  const autor = $('name').value.trim(), clave = $('key').value.trim();
+  if (!autor) { say('Primero escribe tu nombre arriba.', true); $('name').focus(); return; }
+  if (!clave) { say('Escribe la clave del álbum (pídela en el grupo).', true); $('key').focus(); return; }
+  $('upBtn').setAttribute('aria-disabled', 'true');
+  let ok = 0, bad = 0, wrongKey = false;
+  for (let i = 0; i < files.length; i++) {
+    say('Subiendo ' + (i + 1) + ' de ' + files.length + '…');
+    const s = await shrink(files[i]);
+    if (!s) { bad++; continue; }
+    const path = new Date().toISOString().slice(0, 10) + '/' + rid() + '.' + s.ext;
+    try {
+      const up = await fetch(SB + '/storage/v1/object/fotos/' + path, { method: 'POST', headers: { ...H, 'Content-Type': s.type, 'x-upsert': 'false' }, body: s.blob });
+      if (!up.ok) throw new Error('subida ' + up.status);
+      const row = await fetch(SB + '/rest/v1/fotos', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ path, autor, w: s.w || null, h: s.h || null, clave }) });
+      if (row.status === 401 || row.status === 403) { wrongKey = true; bad++; break; }
+      if (!row.ok) throw new Error('fila ' + row.status);
+      ok++;
+    } catch (err) { bad++; }
+  }
+  $('upBtn').setAttribute('aria-disabled', 'false');
+  if (wrongKey) say('La clave no es correcta. Pídela en el grupo.', true);
+  else if (bad && ok) say(ok + ' subidas, ' + bad + ' no se han podido subir.', true);
+  else if (bad) say('No se han podido subir las fotos. Prueba con otras o en formato JPG.', true);
+  else say(ok === 1 ? '¡Foto subida!' : '¡' + ok + ' fotos subidas!');
+  load();
+});
+
+load();
+setInterval(() => { if (!document.hidden) load(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>
