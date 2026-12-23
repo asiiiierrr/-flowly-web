@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Rumbo a Júpiter</title>
-<meta name="claude:search" content="Juego diario de siete preguntas en español en el que gana la respuesta más rara. Cada respuesta válida sube un cohete dibujado en plano desde la Tierra hasta Júpiter, a 700 metros, y sube más cuanta menos gente la haya dicho. Tiene misión diaria, modo ilimitado y duelos 1 contra 1 en directo o por código. Trivia de respuestas originales.">
+<meta name="claude:search" content="Juego diario de siete preguntas en español en el que gana la respuesta más rara. Cada respuesta válida sube un cohete dibujado en plano desde la Tierra hasta Júpiter, a 700 metros, y sube más cuanta menos gente la haya dicho. Tiene misión diaria, modo ilimitado duelos 1 contra 1 en directo o por código, supervivencia en grupo y equipos. Trivia de respuestas originales.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -22,29 +22,50 @@ h1,h2,.d{font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0}
 #menu .dos button,#menu summary{text-shadow:0 1px 8px #0006}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}
 #menu summary{justify-content:center;font-size:15px}#menu ul{margin:0;padding:16px 16px 16px 34px;background:#101a2be6;border-radius:18px;font-size:15px}#menu li{margin-bottom:6px}#menu>div>.dos{display:grid;grid-template-columns:1fr 1fr}#menu details[open]{grid-column:1/-1;order:-1}
-#uno{background:#0d1420eb}#uno h1{font-size:clamp(40px,12vw,58px);margin:3vh 0 20px}#uno label{display:block;font-size:15px;margin:0 0 6px 4px}
-#uno input{width:100%;border:0;border-radius:30px;background:#ffffff24;padding:0 20px;min-height:54px;font-size:18px;font-weight:600;outline:0;box-shadow:inset 0 0 0 1.5px #ffffff4d}#uno input:focus{box-shadow:inset 0 0 0 1.5px #fff}#uno input::placeholder{color:#ffffffa8;font-weight:500}
-#uno .g{margin-bottom:22px}#uavi{font-size:15px;color:var(--s);margin:8px 4px 0}#uavi:empty{display:none}#uno button.p{width:100%}#uno .en{display:flex;gap:10px}#uno .en button{flex:none;background:#ffffff2e;border-radius:30px;padding:0 22px;min-height:54px}
-#uesp{text-align:center;padding-top:8vh}#uesp b{display:block;font-size:clamp(64px,21vw,96px);font-weight:600;letter-spacing:.06em;margin:8px 0 14px}#uesp p{margin:0 0 26px}
+.frm{background:#0d1420eb}.frm h1{font-size:clamp(40px,12vw,58px);margin:3vh 0 20px}.frm label{display:block;font-size:15px;margin:0 0 6px 4px}
+.frm input{width:100%;border:0;border-radius:30px;background:#ffffff24;padding:0 20px;min-height:54px;font-size:18px;font-weight:600;outline:0;box-shadow:inset 0 0 0 1.5px #ffffff4d}.frm input:focus{box-shadow:inset 0 0 0 1.5px #fff}.frm input::placeholder{color:#ffffffa8;font-weight:500}
+.frm .g{margin-bottom:22px}.avi{font-size:15px;color:var(--s);margin:8px 4px 0}.avi:empty{display:none}.frm button.p{width:100%}.frm .en{display:flex;gap:10px}.frm .en button{flex:none;background:#ffffff2e;border-radius:30px;padding:0 22px;min-height:54px}
+.esp{text-align:center;padding-top:8vh}.esp b{display:block;font-size:clamp(64px,21vw,96px);font-weight:600;letter-spacing:.06em;margin:8px 0 14px}.esp p{margin:0 0 26px}
+#menu .bs .dos{grid-template-columns:repeat(3,1fr);gap:8px}#menu .bs .dos button{padding:0 4px;font-size:16px}
+.frm #gesp{padding-top:0;text-align:left}#gesp>p:first-child{margin:0;font-size:15px;color:var(--s)}.frm #gesp>b{font-size:clamp(50px,16vw,72px);line-height:1.1;margin:0 0 14px}
+#gm{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:40px;background:#ffffff1f}#gm button{min-height:46px;border-radius:40px}#gm button[aria-pressed=true]{background:#fff;color:var(--t);opacity:1}
+.frm #gexp{font-size:15px;color:var(--s);margin:10px 4px 16px}#gl,#gl ul{list-style:none;margin:0;padding:0}#gl{margin-bottom:18px;min-height:96px}#gl.sup{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}#gl.sup li{background:#ffffff24;border-radius:30px;padding:8px 16px;font-weight:600}#gl.equ{display:grid;grid-template-columns:1fr 1fr;gap:10px}#gl.equ>li{background:#ffffff1a;border-radius:18px;padding:12px 16px}#gl.equ ul li{font-weight:600;overflow-wrap:anywhere}#gl.equ b{font-size:15px}
+.frm #gest{font-size:15px;color:var(--s);margin:8px 4px 14px;text-align:center}#gest:empty{margin:0 0 10px}
+#ron{background:#0a1220b8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}#ron>div{min-height:100%;display:flex;flex-direction:column}#rtit{font-size:clamp(40px,12.5vw,60px);margin:4vh 0 8px;overflow-wrap:anywhere}#ron p{margin:0}#rsub{font-weight:600}#rpre{color:var(--s);font-size:15px;margin-top:14px!important}
+#rlis,#rank{list-style:none;margin:10px 0 20px;padding:0}#rlis li,#rank li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:10px 0;border-top:1px solid #ffffff24}#rlis li>span{grid-column:1/-1;color:var(--s);font-size:15px}#rlis li.cae>span{color:#ff9384}#rlis b,#rank b{font-weight:600;overflow-wrap:anywhere}#rlis b+b,#rank b+b{font-variant-numeric:tabular-nums}
+#ron .bs{margin-top:auto}#rfal{font-size:15px}
 </style></head><body>
 <canvas id="cielo" aria-hidden="true"></canvas>
 <section class="caja" id="menu"><div>
  <p id="rec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5h18l1.3-11-6 4.2L12 4l-4.3 7.7-6-4.2z"/></svg><span id="est"></span></p>
  <h1>Rumbo a Júpiter</h1>
  <p>Cuanto más rara sea tu respuesta, más subes.</p>
- <div class="bs"><button class="p" id="bdia">Misión de hoy</button><div class="dos"><button id="binf">Ilimitado</button><button id="buno">1 contra 1</button></div></div>
+ <div class="bs"><button class="p" id="bdia">Misión de hoy</button><div class="dos"><button id="binf">Ilimitado</button><button id="buno">1 contra 1</button><button id="bgru">En grupo</button></div></div>
  
  <div class="dos"><details name="m"><summary>Récords</summary><ul id="recs"></ul></details><details name="m"><summary>Cómo se puntúa</summary><ul id="reglas"></ul></details></div>
 </div></section>
-<section class="caja" id="uno" hidden><div>
+<section class="caja frm" id="uno" hidden><div>
  <h1>1 contra 1</h1>
  <div id="uini">
   <div class="g"><label for="unom">Tu nombre</label><input id="unom" maxlength="14" autocomplete="nickname" placeholder="Tu nombre"></div>
   <div class="g"><button class="p" id="ucrea">Crear sala en directo</button></div>
-  <div class="g"><label for="ucod">¿Te han pasado un código?</label><div class="en"><input id="ucod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Sala o reto"><button id="uentra">Entrar</button></div><p id="uavi" role="status"></p></div>
+  <div class="g"><label for="ucod">¿Te han pasado un código?</label><div class="en"><input id="ucod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Sala o reto"><button id="uentra">Entrar</button></div><p class="avi" id="uavi" role="status"></p></div>
   <div class="bs"><button id="ureto">Jugar y mandar un reto</button><button id="umovil">Los dos en este móvil</button><button id="uatras">Volver</button></div>
  </div>
- <div id="uesp" hidden><p>Código de la sala</p><b id="usala"></b><p id="uest"></p><button id="usal">Cancelar</button></div>
+ <div class="esp" id="uesp" hidden><p>Código de la sala</p><b id="usala"></b><p id="uest"></p><button id="usal">Cancelar</button></div>
+</div></section>
+<section class="caja frm" id="gru" hidden><div>
+ <div id="gini"><h1>En grupo</h1>
+  <div class="g"><label for="gnom">Tu nombre</label><input id="gnom" maxlength="14" autocomplete="nickname" placeholder="Tu nombre"></div>
+  <div class="g"><button class="p" id="gcrea">Crear sala</button></div>
+  <div class="g"><label for="gcod">¿Te han pasado un código?</label><div class="en"><input id="gcod" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="5 letras"><button id="gentra">Entrar</button></div><p class="avi" id="gavi" role="status"></p></div>
+  <div class="bs"><button id="gatras">Volver</button></div>
+ </div>
+ <div class="esp" id="gesp" hidden><p>Código de la sala</p><b id="gsala"></b>
+  <div id="gm" role="group" aria-label="Modo de juego"><button id="gsup" aria-pressed="true">Supervivencia</button><button id="gequ" aria-pressed="false">Equipos</button></div><p id="gexp"></p>
+  <ul id="gl"></ul>
+  <button class="p" id="gemp">Empezar</button><p id="gest" role="status"></p>
+  <div class="bs"><button id="gcam">Cambiarme de equipo</button><button id="gsal">Salir de la sala</button></div></div>
 </div></section>
 <style>
 #juego>div:not(#velo){position:relative}#velo{position:fixed;inset:0;opacity:0;transition:opacity .4s;background:linear-gradient(#13120ff2,#13120fd0 30%,#13120f00 46%)}
@@ -90,9 +111,13 @@ form{display:flex;align-items:center;gap:10px}#resp{flex:1;border:0;border-radiu
 .res .uno{grid-column:1/-1;font-size:15px;margin-top:8px}.res .uno strong{color:#ff9384;font-weight:600}
 .res details{grid-column:1/-1}.res summary{font-size:15px;color:var(--s)}.res details p{margin:0 0 8px;font-size:15px}
 </style>
+<section class="caja" id="ron" hidden><div>
+ <h1 id="rtit"></h1><p id="rsub" role="status"></p><p id="rpre"></p><ol id="rlis"></ol>
+ <div class="bs"><p id="rfal"></p><button class="p" id="rsig">Siguiente ronda</button><button id="rsal">Dejar de mirar</button></div>
+</div></section>
 <section class="caja" id="fin" hidden><div>
- <h1 id="tot"></h1><h2 id="ft"></h2><p id="fd" style="margin:0"></p><p id="reto" hidden></p><div id="via"><i></i><span style="left:0">Tierra</span><span style="right:0">Júpiter, 700 m</span></div><ol class="res" id="lis"></ol>
+ <h1 id="tot"></h1><h2 id="ft"></h2><p id="fd" style="margin:0"></p><p id="reto" hidden></p><div id="via"><i></i><span style="left:0">Tierra</span><span style="right:0">Júpiter, 700 m</span></div><ol id="rank" hidden></ol><ol class="res" id="lis"></ol>
  <div class="bs"><button class="p" id="copia">Copiar resultado</button><div class="dos"><button id="otra">Jugar otra</button><button id="casa">Menú</button></div></div>
 </div></section>
-<script src="preguntas.js"></script><script src="datos.js"></script><script src="rareza.js"></script><script src="escena.js"></script><script src="servidor.js"></script><script src="juego.js"></script>
+<script src="preguntas.js"></script><script src="palabras.js"></script><script src="banco.js"></script><script src="datos.js"></script><script src="rareza.js"></script><script src="escena.js"></script><script src="servidor.js"></script><script src="juego.js"></script>
 </body></html>
