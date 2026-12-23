@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Rumbo a Júpiter</title>
+<meta name="claude:search" content="Juego diario de siete preguntas en español en el que gana la respuesta más rara. Cada respuesta válida sube un cohete dibujado en plano desde la Tierra hasta Júpiter, a 700 metros, y sube más cuanta menos gente la haya dicho. Tiene misión diaria, modo ilimitado y duelos 1 contra 1 en directo o por código. Trivia de respuestas originales.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--b:#fff;--s:#ffffffc2;--l:#ffffff33;--a:#ff6b57;--t:#12161d}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#16233a;color:var(--b);font:500 17px/1.45 Figtree,system-ui,sans-serif;overflow:hidden}
+#cielo{position:fixed;inset:0;width:100%;height:100%}
+button,input{font:inherit;color:inherit}button{border:0;background:none;min-height:48px;padding:0 14px;font-weight:600;cursor:pointer;touch-action:manipulation}
+button.p{background:#fff;color:var(--t);border-radius:40px;min-height:58px;font-size:18px}button:active{opacity:.75}button[disabled]{opacity:.45}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+h1,h2,.d{font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0}
+.caja{position:fixed;inset:0;overflow:auto;padding:20px 24px;display:flex;flex-direction:column}.caja>div{width:100%;max-width:480px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#menu>div{min-height:100%;display:flex;flex-direction:column}
+#menu h1{font-size:clamp(46px,14vw,68px);margin:3vh 0 12px}#menu p{margin:0;color:#fff;max-width:19em}
+.bs{display:grid;gap:10px}.bs .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bs button:not(.p){border-radius:40px;min-height:52px;background:#ffffff1f;box-shadow:inset 0 0 0 1.5px #ffffff66}
+#menu .bs{margin-top:auto;padding-top:36vh}#menu #rec{display:flex;align-items:center;gap:7px;max-width:none;font-size:15px;font-weight:600;color:#f3cf72}#rec svg{width:17px;fill:currentColor;flex:none}
+#menu .dos button,#menu summary{text-shadow:0 1px 8px #0006}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}
+#menu summary{justify-content:center;font-size:15px}#menu ul{margin:0;padding:16px 16px 16px 34px;background:#101a2be6;border-radius:18px;font-size:15px}#menu li{margin-bottom:6px}#menu>div>.dos{display:grid;grid-template-columns:1fr 1fr}#menu details[open]{grid-column:1/-1;order:-1}
+#uno{background:#0d1420eb}#uno h1{font-size:clamp(40px,12vw,58px);margin:3vh 0 20px}#uno label{display:block;font-size:15px;margin:0 0 6px 4px}
+#uno input{width:100%;border:0;border-radius:30px;background:#ffffff24;padding:0 20px;min-height:54px;font-size:18px;font-weight:600;outline:0;box-shadow:inset 0 0 0 1.5px #ffffff4d}#uno input:focus{box-shadow:inset 0 0 0 1.5px #fff}#uno input::placeholder{color:#ffffffa8;font-weight:500}
+#uno .g{margin-bottom:22px}#uavi{font-size:15px;color:var(--s);margin:8px 4px 0}#uavi:empty{display:none}#uno button.p{width:100%}#uno .en{display:flex;gap:10px}#uno .en button{flex:none;background:#ffffff2e;border-radius:30px;padding:0 22px;min-height:54px}
+#uesp{text-align:center;padding-top:8vh}#uesp b{display:block;font-size:clamp(64px,21vw,96px);font-weight:600;letter-spacing:.06em;margin:8px 0 14px}#uesp p{margin:0 0 26px}
+</style></head><body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<section class="caja" id="menu"><div>
+ <p id="rec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5h18l1.3-11-6 4.2L12 4l-4.3 7.7-6-4.2z"/></svg><span id="est"></span></p>
+ <h1>Rumbo a Júpiter</h1>
+ <p>Cuanto más rara sea tu respuesta, más subes.</p>
+ <div class="bs"><button class="p" id="bdia">Misión de hoy</button><div class="dos"><button id="binf">Ilimitado</button><button id="buno">1 contra 1</button></div></div>
+ 
+ <div class="dos"><details name="m"><summary>Récords</summary><ul id="recs"></ul></details><details name="m"><summary>Cómo se puntúa</summary><ul id="reglas"></ul></details></div>
+</div></section>
+<section class="caja" id="uno" hidden><div>
+ <h1>1 contra 1</h1>
+ <div id="uini">
+  <div class="g"><label for="unom">Tu nombre</label><input id="unom" maxlength="14" autocomplete="nickname" placeholder="Tu nombre"></div>
+  <div class="g"><button class="p" id="ucrea">Crear sala en directo</button></div>
+  <div class="g"><label for="ucod">¿Te han pasado un código?</label><div class="en"><input id="ucod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Sala o reto"><button id="uentra">Entrar</button></div><p id="uavi" role="status"></p></div>
+  <div class="bs"><button id="ureto">Jugar y mandar un reto</button><button id="umovil">Los dos en este móvil</button><button id="uatras">Volver</button></div>
+ </div>
+ <div id="uesp" hidden><p>Código de la sala</p><b id="usala"></b><p id="uest"></p><button id="usal">Cancelar</button></div>
+</div></section>
+<style>
+#juego>div:not(#velo){position:relative}#velo{position:fixed;inset:0;opacity:0;transition:opacity .4s;background:linear-gradient(#13120ff2,#13120fd0 30%,#13120f00 46%)}
+#regla{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#juego{overflow:hidden;pointer-events:none}#juego>div>*{pointer-events:auto}
+.alt{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+#son{width:44px;min-height:44px;padding:0;margin-left:-11px;display:grid;place-items:center;flex:none}#son svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#son[aria-pressed=false] .o{display:none}#son[aria-pressed=true] .x{display:none}
+#pun{display:flex;gap:7px;list-style:none;margin:0;padding:0}#pun li{width:8px;height:8px;border-radius:9px;background:#ffffff4d;transition:.3s}#pun li.ya{background:var(--c)}#pun li.act{background:#fff;width:22px}
+.alt .d{margin-left:auto;font-size:30px;font-variant-numeric:tabular-nums;white-space:nowrap}.alt .d small{font-size:16px;font-weight:500}
+#quien{display:block;font-size:15px;margin:-14px 0 14px}#quien:empty{display:none}
+#carta{animation:en .4s;padding-right:16px;text-shadow:0 1px 14px #0b1a3055}@keyframes en{from{transform:translateY(10px);opacity:0}}
+#carta h2{font-size:clamp(29px,8.4vw,40px);margin:0 0 20px;text-wrap:balance}#num{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:15px}
+#seg{font-variant-numeric:tabular-nums;font-size:19px;font-weight:600}#seg.ya{color:#ffd0c8}
+#barra{height:2px;background:var(--l);margin-bottom:14px}#barra i{display:block;height:100%;background:#fff;transform-origin:left}
+form{display:flex;align-items:center;gap:10px}#resp{flex:1;border:0;border-radius:30px;background:#ffffff2e;padding:0 20px;min-height:56px;font-size:19px;font-weight:600;outline:0;box-shadow:inset 0 0 0 1.5px #ffffff59}#resp:focus{box-shadow:inset 0 0 0 1.5px #fff}#resp::placeholder{color:#ffffffd0;font-weight:500}
+#env{width:56px;min-height:56px;padding:0;border-radius:50%;background:#fff;color:var(--t);display:grid;place-items:center;flex:none}#env svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#carta.no form{animation:no .3s}@keyframes no{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#carta.lee form{opacity:.45}#carta.lee #pista{visibility:hidden}#carta.lee #resp{color:transparent;caret-color:transparent}
+#msg{margin:10px 0 0 4px;font-size:16px}#msg:empty{display:none}#pista{min-height:44px;font-size:15px;padding:0 4px;margin-top:4px}
+#pild{width:max-content;margin:-36px 0 0 4px;font-size:15px}
+#juego.tec{padding-top:10px}#juego.tec .alt{margin-bottom:8px}#juego.tec #carta h2{font-size:clamp(22px,6.3vw,29px);margin-bottom:8px}#juego.tec #num{margin-bottom:5px}#juego.tec #barra{margin-bottom:9px}#juego.tec #resp,#juego.tec #env{min-height:48px}#juego.tec #env{width:48px}#juego.tec #msg{font-size:15px;margin-top:6px;line-height:1.3}#juego.tec #pista{margin-top:0;min-height:40px}
+#flash{position:fixed;inset:0;pointer-events:none!important;background:#fff;opacity:0}#flash.va{animation:fl .8s}@keyframes fl{10%{opacity:.5}}
+#sube{position:fixed;left:24px;right:24px;top:15%;text-align:center;pointer-events:none!important;animation:en .5s}
+#sube .r{font-size:clamp(38px,11vw,56px)}#sube .t{font-size:21px;font-weight:600;margin:12px 0 2px}#sube p{margin:0;font-size:16px}#sube .k{color:var(--s);margin-top:2px}
+#sig:focus{outline:0}#sig.alto{bottom:70px}#sig:disabled{opacity:.7}#basta{position:fixed;left:24px;right:24px;bottom:14px;margin:0 auto;max-width:480px}#sube .v{margin-top:14px;color:#9fd6ee;font-weight:600}#sig{position:fixed;left:24px;right:24px;bottom:26px;max-width:480px;margin:0 auto}
+</style>
+<section class="caja" id="juego" hidden><div id="velo" aria-hidden="true"></div><canvas id="regla" aria-hidden="true"></canvas><div>
+ <div class="alt"><button id="son" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="o" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><ul id="pun" aria-hidden="true"></ul><b class="d"><span id="alt">0</span> <small>m</small></b></div>
+ <span id="quien"></span>
+ <div id="carta"><h2 id="preg"></h2><div id="num"><span></span><span id="seg"></span></div><div id="barra"><i></i></div>
+  <form id="f"><input id="resp" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="send" maxlength="60" aria-label="Tu respuesta" placeholder="Tu respuesta"><button id="env" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+  <p id="msg" role="status"></p><button id="pista" type="button">Pista: te queda 1</button></div>
+ <div id="pild" hidden></div>
+ <div id="flash"></div>
+ <div id="sube" hidden role="status"><div class="d r"></div><div class="t"></div><p class="m"></p><p class="k"></p><p class="v"></p></div>
+ <button id="sig" class="p" type="button" hidden>Siguiente pregunta</button><button id="basta" type="button" hidden>Terminar aquí</button>
+</div></section>
+<style>
+#fin{background:#0a1220b8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}#fin h1{font-size:clamp(64px,20vw,88px);margin-top:3vh;font-variant-numeric:tabular-nums}#fin h1.dd{font-size:clamp(46px,14.5vw,68px);white-space:nowrap}#fin h2{font-size:21px;margin:8px 0 4px;letter-spacing:-.01em}#fd{font-size:15px;color:var(--s)}
+#reto{background:#ffffff1f;border-radius:16px;padding:14px 16px;margin:16px 0 0;font-size:15px;overflow-wrap:anywhere}#reto b{display:block;font-size:19px;user-select:all;-webkit-user-select:all}
+#via{position:relative;height:2px;background:var(--l);margin:28px 0 34px}#via i{position:absolute;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--a)}#via span{display:none}
+.res{list-style:none;margin:0 0 18px;padding:0}.res li{border-top:1px solid #ffffff24;padding:16px 0 6px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}.res small{color:var(--s);font-size:15px;grid-column:1/-1}.res b{font-size:20px;font-weight:600}.res b+b{text-align:right;font-variant-numeric:tabular-nums}
+.res .uno{grid-column:1/-1;font-size:15px;margin-top:8px}.res .uno strong{color:#ff9384;font-weight:600}
+.res details{grid-column:1/-1}.res summary{font-size:15px;color:var(--s)}.res details p{margin:0 0 8px;font-size:15px}
+</style>
+<section class="caja" id="fin" hidden><div>
+ <h1 id="tot"></h1><h2 id="ft"></h2><p id="fd" style="margin:0"></p><p id="reto" hidden></p><div id="via"><i></i><span style="left:0">Tierra</span><span style="right:0">Júpiter, 700 m</span></div><ol class="res" id="lis"></ol>
+ <div class="bs"><button class="p" id="copia">Copiar resultado</button><div class="dos"><button id="otra">Jugar otra</button><button id="casa">Menú</button></div></div>
+</div></section>
+<script src="preguntas.js"></script><script src="datos.js"></script><script src="rareza.js"></script><script src="escena.js"></script><script src="juego.js"></script>
+</body></html>
