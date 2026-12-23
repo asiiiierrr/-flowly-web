@@ -1,5 +1,5 @@
 {
-const $=i=>document.getElementById(i),{NIVELES,lista,calcula,busca}=Rareza,LEE=3,TIEMPO=25;
+const $=i=>document.getElementById(i),{NIVELES,lista,calcula,busca,cerca}=Rareza,LEE=3,TIEMPO=25;
 /* ---------- día de misión: cambia a las 09:00 de Madrid ---------- */
 const madrid=d=>{const o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(p=>o[p.type]=p.value);return o};
 const mision=()=>{const m=madrid(new Date());let n=Math.floor(Date.UTC(m.year,m.month-1,m.day)/864e5);if(+m.hour<9)n--;return n};
@@ -14,13 +14,15 @@ const preguntasDe=n=>{const b=Math.floor(n/6);return baraja(lista.length,azar(b*
 const RECORD={dia:['Mario',685],inf:['Mario',3120],uno:['Mario',615]};
 let mem={d:{},rec:0};try{mem={...mem,...JSON.parse(localStorage.getItem('jupiter')||'{}')}}catch(e){}
 const guarda=()=>{const k=Object.keys(mem.d).sort().slice(-14);mem.d=Object.fromEntries(k.map(x=>[x,mem.d[x]]));try{localStorage.setItem('jupiter',JSON.stringify(mem))}catch(e){}};
-/* ---------- votos de todos (se puede cambiar por otro servidor: solo hacen falta estas dos cosas) ---------- */
-const Votos={yo:null,db:null,todos:[],listo:false,avisa:null,
- async abre(){try{const c=window.claude;if(!c||!c.use)return;const[db,us]=await Promise.all([c.use('db'),c.use('user')]);if(!db||!us)return;this.yo=await us.id();if(!this.yo)return;this.db=db;
-   db.collection('jugadores').onSnapshot(s=>{this.todos=s.docs.map(d=>({id:d.id,d:(d.data()||{}).d||{}}));const y=this.todos.find(x=>x.id==this.yo);if(y)for(const k in y.d)if(!mem.d[k]&&Array.isArray(y.d[k]))mem.d[k]=y.d[k].map(x=>typeof x=='string'?x:null);this.listo=true;this.avisa&&this.avisa()},()=>{})}catch(e){}},
- async manda(){if(!this.db||!this.listo)return;try{const k=Object.keys(mem.d).sort().slice(-8);await this.db.doc('jugadores/'+this.yo).set({d:Object.fromEntries(k.map(x=>[x,mem.d[x]]))})}catch(e){}},
+/* ---------- votos de todos: los totales de cada día los suma el servidor ---------- */
+const Votos={dias:{},avisa:null,cola:Promise.resolve(),
+ async abre(){if(!Servidor.hay)return;await this.manda();setInterval(()=>{if(!document.hidden&&(fase=='menu'||P&&P.dia))this.trae()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.manda()})},
+ /* pide el recuento de hoy (y el del día que se está mirando) */
+ async trae(){if(!Servidor.hay)return;for(const d of new Set([clave(mision()),P&&P.dia].filter(Boolean)))try{const c=await Servidor.llama('recuento',{p_dia:d});if(Array.isArray(c)&&c.length==7){this.dias[d]=c;this.avisa&&this.avisa()}}catch(e){}},
+ /* manda mis respuestas de hoy. Si no hay conexión se quedan en este móvil y salen en el siguiente intento */
+ manda(){if(!Servidor.hay)return Promise.resolve();return this.cola=this.cola.then(async()=>{const d=clave(mision()),r=(P&&P.dia?mem.d[P.dia]:mem.d[d])||[],k=P&&P.dia||d;if(r.length)try{await Servidor.llama('votar',{p_dia:k,p_r:r.slice(0,7)})}catch(e){}await this.trae()})},
  /* recuento de una pregunta, sin contar mi propio voto */
- cuenta(dia,i){const v={};let N=0;for(const j of this.todos){if(j.id==this.yo)continue;const r=j.d[dia];if(!Array.isArray(r)||typeof r[i]!='string')continue;N++;v[r[i]]=(v[r[i]]||0)+1}return{v,N}}};
+ cuenta(dia,i){const c=this.dias[dia];return c&&c[i]||{v:{},N:0}}};
 const nivel=(iq,id,dia,i)=>{const{v,N}=dia?Votos.cuenta(dia,i):{v:{},N:0};const r=calcula(iq,v,N).get(id);return r?{...r,k:v[id]||0,N}:null};
 /* ---------- sonido ---------- */
 let ac,gen,mudo=false;const audio=()=>{try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();gen=ac.createGain();gen.gain.value=mudo?0:.5;gen.connect(ac.destination)}ac.resume()}catch(e){ac=null}};
@@ -77,13 +79,15 @@ function altimetro(){g2.clearRect(0,0,RW,RH);if(!P||$('juego').hidden)return;con
   if(vuelo&&!pide){const v=vuelo;NIVELES.forEach((N,i)=>{const k=v.de+N.p,Y=y(k),pas=h>=k-.4;if(pas&&i>v.paso){v.paso=i;const f=[392,494,587,784,988][i];tono(f,f,.22,.12,0,'triangle')}if(Y<84||Y>RH-10||(fase=='llega'&&i!=v.n))return;g2.globalAlpha=pas?1:.5;g2.strokeStyle=g2.fillStyle=pas?N.c:'#fff';g2.lineWidth=1.5;g2.setLineDash([7,6]);g2.beginPath();g2.moveTo(24,Y);g2.lineTo(RW-76,Y);g2.stroke();g2.setLineDash([]);g2.textAlign='left';if(fase!='llega')g2.fillText(v.de?'+'+N.p+' m':N.n,24,Y-12);g2.globalAlpha=1})}
   if(rival()){const R=y(Escena.alt(1));if(R>90&&R<RH-10){g2.fillStyle='#4fa8cc';g2.beginPath();g2.moveTo(RW-27,R-6);g2.lineTo(RW-17,R);g2.lineTo(RW-27,R+6);g2.fill()}}
   const Y=y(h),t=P.modo=='duo'?'J'+(j+1):'Tú';g2.fillStyle=j?'#4fa8cc':'#ff6b57';g2.beginPath();g2.roundRect(RW-60,Y-12,36,24,12);g2.fill();g2.beginPath();g2.moveTo(RW-27,Y-6);g2.lineTo(RW-17,Y);g2.lineTo(RW-27,Y+6);g2.fill();g2.fillStyle='#fff';g2.textAlign='center';g2.fillText(t,RW-42,Y+.5)}
-$('f').onsubmit=e=>{e.preventDefault();if(fase=='lee')return;if(fase!='juega')return;const v=$('resp').value;if(!v.trim())return;const o=busca(P.qs[turno()][ind()],v);if(!o){$('resp').select();return error('No está en la lista. Prueba otra, no pierdes nada.')}responde(o.id)};
+$('f').onsubmit=e=>{e.preventDefault();if(fase=='lee')return;if(fase!='juega')return;const v=$('resp').value;if(!v.trim())return;const iq=P.qs[turno()][ind()],o=busca(iq,v);if(!o){const c=cerca(iq,v);if(c.length)return propone(c);$('resp').select();return error('No está en la lista. Prueba otra, no pierdes nada.')}responde(o.id)};
+/* se ha quedado cerca: se propone la buena y se acepta con un toque */
+function propone(c){error('¿Querías decir ');c.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='casi';b.textContent=o.t;b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{if(fase!='juega')return;$('resp').value=o.t;responde(o.id)};$('msg').append(i?' o ':'',b)});$('msg').append('?');encuadra()}
 /* el campo sigue enfocado (así el teclado del móvil no se cierra), pero no deja escribir durante la lectura */
-$('resp').addEventListener('beforeinput',e=>{if(fase!='juega')e.preventDefault()});$('resp').addEventListener('input',()=>{if(fase=='lee')$('resp').value=''});
+$('resp').addEventListener('beforeinput',e=>{if(fase!='juega')e.preventDefault()});$('resp').addEventListener('input',()=>{if(fase=='lee')$('resp').value='';if($('msg').querySelector('.casi')){$('msg').textContent='';encuadra()}});
 Escena.sube((j,h)=>{if(fase=='vuela'&&j==turno()){$('alt').textContent=h}});
 $('pista').onclick=()=>{const j=turno();if(fase!='juega'||!P.pista[j])return;P.pista[j]=0;if(P.dia){mem.pi=P.dia;guarda()}const R=[...calcula(P.qs[j][ind()],...(P.dia?(x=>[x.v,x.N])(Votos.cuenta(P.dia,ind())):[])).values()].filter(x=>x.n<4&&x.n>0&&!/ .* /.test(x.o.t)),hn=Math.max(...R.map(x=>x.n)),H=R.filter(x=>x.n==hn),o=H[Math.random()*H.length|0].o.t;$('msg').textContent='Una de '+NIVELES[hn].p+' m: empieza por «'+[...o].slice(0,2).join('')+'» y tiene '+o.replace(/[^\p{L}\p{N}]/gu,'').length+' letras';$('pista').disabled=true;$('pista').textContent='Pista gastada';$('resp').focus()};
 function reloj(){if(fase=='lee'||fase=='juega'){let s=(performance.now()-t0)/1000;if(fase=='lee'){$('seg').textContent=TIEMPO+' s';$('pild').textContent='El reloj empieza en '+Math.max(1,Math.ceil(LEE-s));$('seg').className='';$('barra').firstChild.style.transform='none';if(s>=LEE){fase='juega';t0+=LEE*1000;s-=LEE;$('msg').textContent='';$('carta').classList.remove('lee');$('pild').hidden=true;seg=TIEMPO;tono(660,660,.12,.12)}}
-  if(fase=='juega'){const q=Math.max(0,TIEMPO-s),c=Math.ceil(q);$('seg').textContent=c+' s';$('seg').className=c<=5?'ya':'';$('barra').firstChild.style.transform='scaleX('+q/TIEMPO+')';if(c!=seg){seg=c;if(c<=5&&c>0)tono(880,880,.07,.1)}if(q<=0){const o=busca(P.qs[turno()][ind()],$('resp').value);responde(o?o.id:null)}}}
+  if(fase=='juega'){const q=Math.max(0,TIEMPO-s),c=Math.ceil(q);$('seg').textContent=c+' s';$('seg').className=c<=5?'ya':'';$('barra').firstChild.style.transform='scaleX('+q/TIEMPO+')';if(c!=seg){seg=c;if(c<=5&&c>0)tono(880,880,.07,.1)}if(q<=0){const iq=P.qs[turno()][ind()],v=$('resp').value,c=cerca(iq,v),o=busca(iq,v)||(c.length==1?c[0]:null);responde(o?o.id:null)}}}
   altimetro();requestAnimationFrame(reloj)}
 /* ---------- resultados (se recalculan solos mientras entra gente) ---------- */
 function pintaFin(){$('tot').className='';const duo=dos(),a=pun(0),L=$('lis'),ab=new Set([...L.querySelectorAll('details[open]')].map(d=>d.dataset.k));
@@ -107,7 +111,7 @@ const nuevaSemilla=()=>1+Math.floor(Math.random()*1679000);
 
 /* ---------- sala en directo ---------- */
 const Red={api:null,sala:null,mia:{},off:null,peer:null,tm:0,
- async abre(){try{const c=window.claude;if(c&&c.use)this.api=await c.use('room')}catch(e){}},
+ abre(){if(Servidor.hay)this.api=Servidor.sala},
  async entra(cod,anfitrion){if(!this.api)return'no';try{this.sala=await this.api.join('jupiter-'+cod.toLowerCase())}catch(e){return e&&e.code=='upstream_error'?'red':'no'}
   this.peer=null;this.mia={v:1,n:limpia(mem.nom)||'Rival',s:anfitrion?nuevaSemilla():0,r:[]};await this.sala.presence(this.mia).catch(()=>{});this.off=this.sala.onPeers(c=>this.oye(c.peers),()=>this.cae());return'ok'},
  oye(ps){const o=ps.filter(p=>p.kind=='viewer'&&!p.sameTab&&p.presence&&p.presence.v===1);
@@ -117,7 +121,7 @@ const Red={api:null,sala:null,mia:{},off:null,peer:null,tm:0,
  manda(){this.mia.r=P.r[0].slice();this.sala&&this.sala.presence({r:this.mia.r}).catch(()=>{})},
  cae(){if(P&&P.modo=='online'&&P.r[1].length<7){P.ido=true;sigueRival()}else if(fase=='uno')espera(false,'Se ha cortado la conexión. Prueba otra vez.')},
  sal(){clearTimeout(this.tm);this.tm=0;const s=this.sala;this.off&&this.off();this.off=this.sala=null;if(s)setTimeout(()=>s.leave().catch(()=>{}),fase=='fin'?4000:0)}};
-const AVISO='El directo necesita que los dos tengáis cuenta de Claude y acceso a esta página. Si no, usa «Jugar y mandar un reto»: funciona con cualquiera.';
+const AVISO='Ahora mismo no se pueden abrir salas en directo. Usa «Jugar y mandar un reto»: funciona siempre.';
 function espera(si,aviso=''){$('uini').hidden=si;$('uesp').hidden=!si;$('uavi').textContent=aviso}
 function uno(){fase='uno';P=null;ver('uno');Escena.turno(0,false);Escena.pon(0,0);encuadra();$('unom').value=mem.nom||'';espera(false)}
 const nombre=()=>{mem.nom=limpia($('unom').value);guarda();if(mem.nom)return true;$('uavi').textContent='Pon antes tu nombre.';$('unom').focus();return false};

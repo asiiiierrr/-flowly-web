@@ -19,4 +19,10 @@ const lev=(a,b,mx)=>{if(Math.abs(a.length-b.length)>mx)return 9;let p=[...Array(
 /* acepta tildes, artículos, plurales y una errata pequeña */
 function busca(iq,txt){const m=lista[iq].m,k=norm(txt);if(!k)return null;const v=[k,k.replace(/ /g,''),k.replace(/es$/,''),k.replace(/s$/,''),k+'s'];for(const x of v)if(m.has(x))return m.get(x);for(const[a,o]of m)if(a.replace(/ /g,'')==v[1])return o;
   const mx=k.length>=9?2:k.length>=5?1:0;if(!mx)return null;let b=9,h=new Set();for(const[a,o]of m){const d=lev(k,a,mx);if(d<b){b=d;h=new Set([o])}else if(d==b)h.add(o)}return b<=mx&&h.size==1?[...h][0]:null}
-return{NIVELES,lista,calcula,busca,norm}})();
+/* cuando busca() no da con ella pero se queda cerca: hasta dos propuestas, de más a menos parecida */
+function cerca(iq,txt){const k=norm(txt),h=new Map();if(k.length<4)return[];const pon=(o,p)=>{if(!h.has(o)||h.get(o)>p)h.set(o,p)};let sueltas=new Set();
+  for(const[a,o]of lista[iq].m){const mx=Math.min(4,Math.floor(Math.max(a.length,k.length)*.34));if(a.length>=4&&mx){const d=lev(k,a,mx);if(d<=mx)pon(o,d/a.length)}
+    if(a.startsWith(k)&&k.length>=a.length*.6)pon(o,.2);if((' '+a+' ').includes(' '+k+' ')||k.split(' ').length>1&&a.length>=4&&(' '+k+' ').includes(' '+a+' '))sueltas.add(o)}
+  if(sueltas.size<=2)for(const o of sueltas)pon(o,.15); /* «Knicks» vale por «New York Knicks»; «República», con muchas, no */
+  const r=[...h].sort((a,b)=>a[1]-b[1]);return r.filter(x=>x[1]<=r[0][1]+.06).slice(0,2).map(x=>x[0])}
+return{NIVELES,lista,calcula,busca,cerca,norm}})();
